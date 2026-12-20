@@ -24,14 +24,14 @@ xcuserdata/
 !default.perspectivev3
 
 # Local test suite
-RelocTests/
+newlocTests/
 
 # Rust build cache
 Rust/**/target/
 
 # Private Keys, Certificates, Provisioning Profiles & Pairing Records
-Reloc/Resources/MFi/*
-!Reloc/Resources/MFi/.gitkeep
+newloc/Resources/MFi/*
+!newloc/Resources/MFi/.gitkeep
 *.p7b
 *.pk8
 *.p12

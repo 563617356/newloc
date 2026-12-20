@@ -1,6 +1,6 @@
 <div align="center">
-  <img src="docs/icon.png" alt="Reloc Icon" width="96" height="96" />
-  <h1>Reloc</h1>
+  <img src="docs/icon.png" alt="newloc Icon" width="96" height="96" />
+  <h1>newloc</h1>
   <p><strong>面向 iPhone 与 iPad 的本机虚拟外设定位模拟工具</strong></p>
   <p>
     基于 Swift 与 Objective-C 构建 · 支持简体中文、繁體中文、英文、日文、韩文与阿拉伯文 · 通过本机虚拟外设实现外设级定位注入
@@ -23,13 +23,13 @@
 > [!NOTE]
 > **本项目现已停止更新与维护。**
 >
-> Reloc 始终免费开源且**仅限用于开发调试**，但因近期出现倒卖、灰黑产滥用及部分不可控原因，决定停止更新与维护，后续不再提供新版本发布、系统兼容适配及技术支持。也请大家注意甄别，切勿花钱购买，更请勿将本项目用于任何灰黑产或违法违规用途。
+> newloc 始终免费开源且**仅限用于开发调试**，但因近期出现倒卖、灰黑产滥用及部分不可控原因，决定停止更新与维护，后续不再提供新版本发布、系统兼容适配及技术支持。也请大家注意甄别，切勿花钱购买，更请勿将本项目用于任何灰黑产或违法违规用途。
 
 ---
 
 ## 简介
 
-**Reloc** 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用。应用直接通过系统 `CoreAccessories` 在本机创建虚拟外设连接与 iAP2 端点，完成 iAP2 链路同步、MFi-v3 鉴权及 NMEA-0183（`$GPGGA` / `$GPRMC`）报文流式下发，使系统以标准外设 GPS 身份接收实时坐标。
+**newloc** 是一款运行在 iPhone 与 iPad 本机的外设级定位模拟应用。应用直接通过系统 `CoreAccessories` 在本机创建虚拟外设连接与 iAP2 端点，完成 iAP2 链路同步、MFi-v3 鉴权及 NMEA-0183（`$GPGGA` / `$GPRMC`）报文流式下发，使系统以标准外设 GPS 身份接收实时坐标。
 
 **无需实体外设、无需电脑、无需设备配对文件、无需代理回环、VPN 或依赖 Wi-Fi**，蜂窝网络下同样可单机完成定位注入。
 
@@ -45,16 +45,16 @@
 | **多源地图与纠偏** | 默认使用 **Apple 地图（MapKit 原生）** 并内置精确中国大陆多边形 GCJ-02 ↔ WGS-84 双向纠偏（港澳台与海外零偏移）；同时内置免 API Key 的 **全球街道图（Esri） / OpenStreetMap / 全球卫星图** 纯原生 WGS-84 瓦片地图；可选 ±0.6 m 自然微漂移与关闭灵动岛后台提示 |
 | **本机直连与防回弹** | 本机虚拟外设通道断线自动退避重连；提供 **一键刷新定位服务（画中画悬浮倒计时，支持自动 7s/18s 或自定义 7s/15s/30s）**；内置 Surge / Shadowrocket / Loon / Clash 安全防回弹代理规则（仅屏蔽 `gs-loc`，保留 Apple 地图与搜索） |
 | **长时后台保活** | 纯原生定位后台运行（无静默音频冲突与额外功耗）、事件驱动低唤醒循环、单调时钟防校时卡死、瞬态断线与意外退订自动退避自愈 |
-| **快捷指令与自动化** | 提供原生 Apple 快捷指令：**开始虚拟定位**、**开始收藏路线**、**指定坐标定位**（支持 WGS-84/GCJ-02）与 **关闭虚拟定位**（均支持开关画中画浮窗）；同时支持 `reloc://start`、`reloc://route`、`reloc://favorite`、`reloc://stop` URL Scheme |
+| **快捷指令与自动化** | 提供原生 Apple 快捷指令：**开始虚拟定位**、**开始收藏路线**、**指定坐标定位**（支持 WGS-84/GCJ-02）与 **关闭虚拟定位**（均支持开关画中画浮窗）；同时支持 `newloc://start`、`newloc://route`、`newloc://favorite`、`newloc://stop` URL Scheme |
 | **数据与实测** | 收藏夹支持 **分组标签、关键词搜索与完整编辑（坐标/海拔/备注）**；支持收藏与路线 **JSON 整库备份/迁移与去重合并导入**；内置简中、繁中、英、日、韩、阿 6 语切换（含阿拉伯语 RTL 适配）；内置 `CoreLocation` 实测面板与协议日志 |
 
 ---
 
 ## 与其他定位方案的差异
 
-非越狱 iOS 生态中常见的单机定位工具主要分为三类技术路线：**本机虚拟外设（Reloc）**、**MitM 网络定位改写（MitM 版 Wloc）** 与 **开发者定位模拟（RoamControl 等）**。三者在注入层级、前置依赖、系统标识与策略兼容性上存在本质区别：
+非越狱 iOS 生态中常见的单机定位工具主要分为三类技术路线：**本机虚拟外设（newloc）**、**MitM 网络定位改写（MitM 版 Wloc）** 与 **开发者定位模拟（RoamControl 等）**。三者在注入层级、前置依赖、系统标识与策略兼容性上存在本质区别：
 
-| 对比维度 | Reloc（本机虚拟外设） | MitM 类 Wloc（网络定位改写） | RoamControl（开发者定位模拟） |
+| 对比维度 | newloc（本机虚拟外设） | MitM 类 Wloc（网络定位改写） | RoamControl（开发者定位模拟） |
 | :--- | :--- | :--- | :--- |
 | **底层原理** | 通过系统 `CoreAccessories` 创建本机虚拟外设与 iAP2 端点，完成 MFi-v3 鉴权后流式注入 NMEA-0183（`$GPGGA` / `$GPRMC`） | 通过代理模块或本地 Packet Tunnel 对 `gs-loc`（`/clls/wloc`）执行 HTTPS 解密（MitM），改写返回的 Wi-Fi / 基站定位坐标 | 通过 `LocalDevVPN` 本地回环与设备配对，调用系统开发者位置模拟服务（与 Xcode `Simulate Location` 同源） |
 | **前置环境依赖** | 仅需签名安装 App；**无需电脑、配对文件、VPN/代理回环或 CA 证书**，蜂窝网络可单机运行 | 需第三方代理工具（Surge / Shadowrocket / Loon / QX 等）或内置 Packet Tunnel，且须**安装并完全信任自签 CA 根证书** | 需安装并连接 **`LocalDevVPN`**、完成设备配对（部分系统首次需借助电脑） |
@@ -78,7 +78,7 @@
 
 ## 使用方式
 
-1. 打开 Reloc，在 **「定位」** 页通过地图选点、地址搜索或手动输入 WGS-84 坐标（自动匹配地形海拔，也支持手动修改），点击 **开始定位**。
+1. 打开 newloc，在 **「定位」** 页通过地图选点、地址搜索或手动输入 WGS-84 坐标（自动匹配地形海拔，也支持手动修改），点击 **开始定位**。
 2. 若开始定位后系统位置尚未切换，点击首页的 **「一键刷新定位服务」**，按画中画浮窗提示关闭系统「定位服务」，等待 7 秒后重新开启。
 3. 首页显示 **「外设定位已生效」** 后，即可切换到其他 App 使用。
 4. 结束时点击 **「停止并恢复」**；若系统仍保留旧位置缓存，可按提示执行恢复真实位置的刷新流程。
@@ -98,7 +98,7 @@
 **Surge（`.sgmodule`）/ Shadowrocket（`.module`）/ Loon（`.plugin`）**
 
 ```ini
-#!name=Reloc Anti-Snapback
+#!name=newloc Anti-Snapback
 #!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.
 
 [Rule]
@@ -128,7 +128,7 @@ host, gs-loc-cn.apple.com, reject
 
 ## 快捷指令
 
-Reloc 提供 4 项 iOS 原生 **Apple 快捷指令（App Intents）**，均支持开关「显示画中画刷新浮窗」并支持 `reloc://` URL Scheme：
+newloc 提供 4 项 iOS 原生 **Apple 快捷指令（App Intents）**，均支持开关「显示画中画刷新浮窗」并支持 `newloc://` URL Scheme：
 
 | 动作名称 | 功能说明 |
 | :--- | :--- |
@@ -137,7 +137,7 @@ Reloc 提供 4 项 iOS 原生 **Apple 快捷指令（App Intents）**，均支�
 | **指定坐标定位** | 直接传入任意经纬度（支持 WGS-84 与 GCJ-02）与海拔启动虚拟外设定位，适合 NFC 与自动化联动 |
 | **关闭虚拟定位** | 断开虚拟外设通道 → 可选拉起恢复倒计时浮窗并跳转系统「定位服务」页清除残留缓存，快速切回本机真实 GPS |
 
-> 建议在系统设置中将 Reloc 的定位权限设为 **「始终」**，以保证切换至其他 App 或锁屏后的长时后台稳定性。
+> 建议在系统设置中将 newloc 的定位权限设为 **「始终」**，以保证切换至其他 App 或锁屏后的长时后台稳定性。
 
 ---
 
@@ -154,8 +154,8 @@ Reloc 提供 4 项 iOS 原生 **Apple 快捷指令（App Intents）**，均支�
 
 自行准备有效的 MFi-v3 凭据并放入以下本地路径（已配置 `.gitignore`，请勿提交到仓库）：
 
-- `Reloc/Resources/MFi/certificate.p7b`
-- `Reloc/Resources/MFi/identity.pk8`
+- `newloc/Resources/MFi/certificate.p7b`
+- `newloc/Resources/MFi/identity.pk8`
 
 ### 2. 生成工程并构建
 
@@ -163,8 +163,8 @@ Reloc 提供 4 项 iOS 原生 **Apple 快捷指令（App Intents）**，均支�
 xcodegen generate
 
 xcodebuild build \
-  -project Reloc.xcodeproj \
-  -scheme Reloc \
+  -project newloc.xcodeproj \
+  -scheme newloc \
   -configuration Release \
   -sdk iphoneos \
   -derivedDataPath build/DerivedData \
@@ -175,11 +175,11 @@ xcodebuild build \
 
 ```bash
 rm -rf build/Payload && mkdir -p build/Payload
-ditto build/DerivedData/Build/Products/Release-iphoneos/Reloc.app build/Payload/Reloc.app
-(cd build && zip -qr Reloc.ipa Payload)
+ditto build/DerivedData/Build/Products/Release-iphoneos/newloc.app build/Payload/newloc.app
+(cd build && zip -qr newloc.ipa Payload)
 ```
 
-在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/Reloc.ipa` 自行签名安装。应用 Bundle ID 为 `dev.reloc.ios`，显示名称为 `Reloc`。
+在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/newloc.ipa` 自行签名安装。应用 Bundle ID 为 `dev.newloc.ios`，显示名称为 `newloc`。
 
 ---
 
@@ -191,7 +191,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/Reloc.app build/Payload/
 定位数据进入 `locationd` 后仍可能受到系统筛选与缓存策略影响：
 
 - **开始定位后未切换**：点击首页的 **「一键刷新定位服务」**，按画中画浮窗提示关闭系统「定位服务」7 秒后再重新开启，即可促使系统立即切换到外设定位源。
-- **停止定位后仍停留在旧位置**：Reloc 停止时会释放本机外设端点并恢复本机定位；若室内弱信号下系统仍缓存上次位置，使用停止后的刷新流程即可恢复真实定位。
+- **停止定位后仍停留在旧位置**：newloc 停止时会释放本机外设端点并恢复本机定位；若室内弱信号下系统仍缓存上次位置，使用停止后的刷新流程即可恢复真实定位。
 </details>
 
 <details>
@@ -211,10 +211,10 @@ iAP2 握手与 NMEA ACK 仅表示数据已成功发送至本机虚拟外设通�
 
 轨迹定位不生效通常由以下两类系统机制引起：
 
-1. **尚未在起点完成外设锁定**：为避免系统还未切换到外设源就空跑路线，Reloc 启动轨迹后会先在起点高频发送 NMEA，直到 `CoreLocation` 实测确认外设来源（`isProducedByAccessory = true` 且与起点误差 `< 25 m`）后才会真正开始沿轨迹推进；若一直提示「等待锁定起点」，请先执行一次定位服务刷新。
+1. **尚未在起点完成外设锁定**：为避免系统还未切换到外设源就空跑路线，newloc 启动轨迹后会先在起点高频发送 NMEA，直到 `CoreLocation` 实测确认外设来源（`isProducedByAccessory = true` 且与起点误差 `< 25 m`）后才会真正开始沿轨迹推进；若一直提示「等待锁定起点」，请先执行一次定位服务刷新。
 2. **iOS 底层 `CLNmeaScreener` 远距离筛查拦截**：`locationd` 在接收外设 NMEA 时，会持续比对手机扫描到的附近 **Wi-Fi（约 15 km 阈值）** 与 **蜂窝基站 / LAC（约 1.4 km ~ 149 km 阈值）**：
    - **本地 15 km 以内轨迹**：正常开启 Wi-Fi 与蜂窝网络即可持续平滑移动；
-   - **超过 15 km 的跨城 / 跨国轨迹**：一旦系统扫描到附近 Wi-Fi 或基站与模拟坐标距离过远，后续移动点位会被 `CLNmeaScreener` 拦截并退化为 `@ClxADL` 航位推算冻结或直接回弹到真实位置（此时 Reloc 会自动原地暂停等待重新锁定）。
+   - **超过 15 km 的跨城 / 跨国轨迹**：一旦系统扫描到附近 Wi-Fi 或基站与模拟坐标距离过远，后续移动点位会被 `CLNmeaScreener` 拦截并退化为 `@ClxADL` 航位推算冻结或直接回弹到真实位置（此时 newloc 会自动原地暂停等待重新锁定）。
 
 **解决方法**：模拟距离真实位置 **超过 15 km** 的连续轨迹时，推荐启用 **[远距离防回弹代理规则](#远距离防回弹代理规则)**（在 Surge / Shadowrocket / Loon / Clash / Quantumult X 中 `REJECT` `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`，可保持正常联网）；或开启 **飞行模式** 并在「设置 → 无线局域网」中彻底关闭 Wi-Fi（控制中心关闭仍会扫描），即可稳定持续沿道路移动。
 </details>
@@ -231,19 +231,19 @@ iAP2 握手与 NMEA ACK 仅表示数据已成功发送至本机虚拟外设通�
 <details>
 <summary><strong>6. 为什么不能无限期长时间在后台运行（挂机一段时间后可能中断）？</strong></summary>
 
-Reloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 iOS 系统后台管控机制制约，无法像越狱系统守护进程（daemon）一样永久常驻：
+newloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 iOS 系统后台管控机制制约，无法像越狱系统守护进程（daemon）一样永久常驻：
 
-1. **系统内存回收（Jetsam）**：在后台挂机期间，若前台使用相机、大型游戏、视频剪辑等高内存占用应用，iOS 会优先清理后台应用进程；一旦 Reloc 被系统终止，虚拟外设通道即刻断开，系统会逐步切回真实 GPS。
+1. **系统内存回收（Jetsam）**：在后台挂机期间，若前台使用相机、大型游戏、视频剪辑等高内存占用应用，iOS 会优先清理后台应用进程；一旦 newloc 被系统终止，虚拟外设通道即刻断开，系统会逐步切回真实 GPS。
 2. **后台定位权限与休眠策略**：若未将定位权限设为 **「始终」**，或设备开启了 **低电量模式**、长时间锁屏进入深度休眠，系统（RunningBoard / CoreLocation）会主动挂起或回收后台定位资格。
 3. **后台周期性网络重校验**：长时间挂机时，系统 `locationd` 仍会定期通过 Wi-Fi / 蜂窝基站复核位置，远距离坐标可能因此被重新拦截或回弹。
 
 **延长稳定运行时间的建议**：
 
-- 在系统设置中将 Reloc 的定位权限设为 **「始终」** 并保持 **「精确位置」** 开启；
+- 在系统设置中将 newloc 的定位权限设为 **「始终」** 并保持 **「精确位置」** 开启；
 - 远距离（>15 km）长时挂机建议开启 **[防回弹代理规则](#远距离防回弹代理规则)**（屏蔽 `gs-loc.apple.com` 与 `gs-loc-cn.apple.com`）；
 - 关闭 **低电量模式**，挂机期间尽量减少切换高内存消耗应用；
 - 在设置页开启 **「自然微漂移」**，并可将 NMEA 发送间隔适当调大至 **2.0–3.0 秒** 以降低后台 CPU 唤醒频率与功耗；
-- 若会话意外被系统回收，重新打开 Reloc 首页后可直接点击 **「恢复」** 一键续接上次定位。
+- 若会话意外被系统回收，重新打开 newloc 首页后可直接点击 **「恢复」** 一键续接上次定位。
 </details>
 
 <details>
@@ -260,11 +260,11 @@ Reloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 iO
 **最稳操作建议**：
 
 - **务必前往「设置 → 无线局域网」彻底关闭 Wi-Fi**（仅在控制中心点击关闭只是断开当前连接，后台仍会持续扫描附近 Wi-Fi 触发筛查）；
-- 需要最高稳定性时，在室内远离强卫星信号处同时开启 **飞行模式 + 设置内彻底关闭 Wi-Fi**；若缓存极其顽固，可先关闭系统「定位服务」并重启手机一次，开机后再开启 Reloc 并打开定位服务。
+- 需要最高稳定性时，在室内远离强卫星信号处同时开启 **飞行模式 + 设置内彻底关闭 Wi-Fi**；若缓存极其顽固，可先关闭系统「定位服务」并重启手机一次，开机后再开启 newloc 并打开定位服务。
 </details>
 
 <details>
-<summary><strong>8. 自签安装或导入 IPA 时报错损坏 / Bundle ID 不匹配（如 <code>does not match "Reloc.i"</code>）怎么办？</strong></summary>
+<summary><strong>8. 自签安装或导入 IPA 时报错损坏 / Bundle ID 不匹配（如 <code>does not match "newloc.i"</code>）怎么办？</strong></summary>
 
 在 iOS 上直接通过 **Safari** 下载 GitHub Release 中的 `.ipa` 文件时，部分系统版本存在概率性的下载截断/损坏问题，导致导入 AltStore、SideStore、LiveContainer 或其他自签工具时提示安装包损坏或 Bundle ID 不匹配。
 
@@ -276,41 +276,41 @@ Reloc 的本机虚拟外设通道直接运行在 App 进程内，受非越狱 iO
 
 - **无法自动开关定位服务**：iOS 沙盒严格禁止未越狱第三方 App 修改系统的「定位服务」总开关，因此每次切换远距离坐标或清除顽固缓存时仍需手动开关一次。
 - **无法直接从 App 跳进子菜单**：iOS 18 及更新系统限制第三方 App 直接打开 `App-Prefs:` / `prefs:` 深度链接，因此 App 内按钮只能跳转到系统设置。
-- **一步直达方案**：使用 Reloc 内置的 **Apple 快捷指令**（或在 **「设置 → 快捷指令」** 一键复制 `prefs:root=Privacy&path=LOCATION`），在系统「快捷指令」App 中配合「打开 URL」动作即可一步直达「隐私与安全性 → 定位服务」。
+- **一步直达方案**：使用 newloc 内置的 **Apple 快捷指令**（或在 **「设置 → 快捷指令」** 一键复制 `prefs:root=Privacy&path=LOCATION`），在系统「快捷指令」App 中配合「打开 URL」动作即可一步直达「隐私与安全性 → 定位服务」。
 </details>
 
 <details>
 <summary><strong>10. 找不到 MFi-v3 凭据怎么办？新版为什么没有「设备连接 / 配对」页了？蜂窝网络能用吗？</strong></summary>
 
 - **普通用户无需自行准备凭据**：GitHub Releases 中已提供可直接签名安装的预编译未签名 IPA；仅从源码自行编译时才需开发者自行向 Apple 申请并放入本地 `certificate.p7b` / `identity.pk8`。
-- **新版已彻底去除配对与回环**：自 v1.0.3 起 Reloc 改用本机虚拟外设方案，底部 Tab 固定为「定位 / 设置 / 实测与日志」，**不再需要配对文件（`.plist` / `.rppairing`）、电脑、LocalDevVPN 或任何代理回环**。
+- **新版已彻底去除配对与回环**：自 v1.0.3 起 newloc 改用本机虚拟外设方案，底部 Tab 固定为「定位 / 设置 / 实测与日志」，**不再需要配对文件（`.plist` / `.rppairing`）、电脑、LocalDevVPN 或任何代理回环**。
 - **支持蜂窝网络**：单机在 4G/5G 蜂窝数据下即可直接运行，无需连接 Wi-Fi。
 </details>
 
 <details>
 <summary><strong>11. 如何隐藏顶部的蓝色定位状态栏 / 灵动岛胶囊？为什么系统设置里没有「后台 App 刷新」开关？</strong></summary>
 
-- **隐藏灵动岛 / 蓝条**：先到系统 **「设置 → 隐私与安全性 → 定位服务 → Reloc」** 将权限设为 **「始终」**，再回到 Reloc 的 **「设置」** 页关闭 **「灵动岛 / 后台定位指示器」** 即可（若仅授予「使用 App 期间」，系统会强制显示蓝条无法隐藏）。
-- **没有「后台 App 刷新」开关属于正常**：Reloc 依靠系统原生 **后台定位模式（`UIBackgroundModes: location`）** 维持后台运行，不依赖「后台 App 刷新」，只要保持定位权限为 **「始终」** 即可。
+- **隐藏灵动岛 / 蓝条**：先到系统 **「设置 → 隐私与安全性 → 定位服务 → newloc」** 将权限设为 **「始终」**，再回到 newloc 的 **「设置」** 页关闭 **「灵动岛 / 后台定位指示器」** 即可（若仅授予「使用 App 期间」，系统会强制显示蓝条无法隐藏）。
+- **没有「后台 App 刷新」开关属于正常**：newloc 依靠系统原生 **后台定位模式（`UIBackgroundModes: location`）** 维持后台运行，不依赖「后台 App 刷新」，只要保持定位权限为 **「始终」** 即可。
 </details>
 
 <details>
-<summary><strong>12. 在 LiveContainer 等环境中，或通过「分享到 Reloc」导入 GPX / JSON 备份没反应怎么办？</strong></summary>
+<summary><strong>12. 在 LiveContainer 等环境中，或通过「分享到 newloc」导入 GPX / JSON 备份没反应怎么办？</strong></summary>
 
-- 最新版已全面改用原生 UIKit `UIDocumentPickerViewController`（复制模式）并关闭原地文件访问权限，同时注册了 `.gpx` / `.xml` / `.json` 文档类型，支持按扩展名与文件内容自动识别；无论是应用内选择文件，还是从微信、文件、隔空投送直接分享到 Reloc，均会在沙盒内自动拷贝导入并切回地图页展示。
+- 最新版已全面改用原生 UIKit `UIDocumentPickerViewController`（复制模式）并关闭原地文件访问权限，同时注册了 `.gpx` / `.xml` / `.json` 文档类型，支持按扩展名与文件内容自动识别；无论是应用内选择文件，还是从微信、文件、隔空投送直接分享到 newloc，均会在沙盒内自动拷贝导入并切回地图页展示。
 - 若之前在旧版或 LiveContainer 中遇到文件置灰、点击无反应或分享无响应，请升级至最新版 IPA；导入新 GPX 路线前请先停止正在运行的轨迹会话。
 </details>
 
 <details>
 <summary><strong>13. 是否支持 iOS 15 或越狱 / 巨魔设备？</strong></summary>
 
-Reloc 最低支持 **iOS / iPadOS 16.0+**，不兼容 iOS 15（缺少所需系统 API 与 SwiftUI / AppIntents 能力）。iOS 15 越狱或巨魔用户可直接使用对应系统的底层定位工具。
+newloc 最低支持 **iOS / iPadOS 16.0+**，不兼容 iOS 15（缺少所需系统 API 与 SwiftUI / AppIntents 能力）。iOS 15 越狱或巨魔用户可直接使用对应系统的底层定位工具。
 </details>
 
 <details>
 <summary><strong>14. 为什么在部分特定 App 中无法使用，或提交的 Issue 被直接关闭？</strong></summary>
 
-Reloc 仅面向外设定位通信协议研究、应用开发调试与常规测试场景，**不对任何涉及打卡、规避风控/规则校验或其他违反相关规定与目标平台条款的使用场景提供适配与支持，相关咨询或 Issue 反馈将一律不予处理并直接关闭**。此外，本项目现已停止更新与维护，不再处理新的 Issue 或提供技术支持，遇到使用问题请优先查阅本文档及上述常见问题自行排查。
+newloc 仅面向外设定位通信协议研究、应用开发调试与常规测试场景，**不对任何涉及打卡、规避风控/规则校验或其他违反相关规定与目标平台条款的使用场景提供适配与支持，相关咨询或 Issue 反馈将一律不予处理并直接关闭**。此外，本项目现已停止更新与维护，不再处理新的 Issue 或提供技术支持，遇到使用问题请优先查阅本文档及上述常见问题自行排查。
 </details>
 
 ---

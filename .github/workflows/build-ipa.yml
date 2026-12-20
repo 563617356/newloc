@@ -62,12 +62,12 @@ jobs:
             echo "::error::Missing MFI_CERT_P7B_B64 / MFI_KEY_PK8_B64 repository secrets."
             exit 1
           fi
-          mkdir -p Reloc/Resources/MFi
+          mkdir -p newloc/Resources/MFi
           python3 - <<'PY'
           import base64, os
           for env, path in (
-              ("MFI_CERT_B64", "Reloc/Resources/MFi/certificate.p7b"),
-              ("MFI_KEY_B64", "Reloc/Resources/MFi/identity.pk8"),
+              ("MFI_CERT_B64", "newloc/Resources/MFi/certificate.p7b"),
+              ("MFI_KEY_B64", "newloc/Resources/MFi/identity.pk8"),
           ):
               data = base64.b64decode(os.environ[env], validate=True)
               if not data:
@@ -76,7 +76,7 @@ jobs:
                   f.write(data)
               print(f"restored {path}: {len(data)} bytes")
           PY
-          openssl pkcs7 -inform DER -in Reloc/Resources/MFi/certificate.p7b -print_certs -noout
+          openssl pkcs7 -inform DER -in newloc/Resources/MFi/certificate.p7b -print_certs -noout
 
       - name: Generate Xcode project
         run: xcodegen generate
@@ -85,8 +85,8 @@ jobs:
         run: |
           set -euo pipefail
           xcodebuild build \
-            -project Reloc.xcodeproj \
-            -scheme Reloc \
+            -project newloc.xcodeproj \
+            -scheme newloc \
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
@@ -97,22 +97,22 @@ jobs:
       - name: Package IPA
         run: |
           set -euo pipefail
-          APP="build/DerivedData/Build/Products/Release-iphoneos/Reloc.app"
+          APP="build/DerivedData/Build/Products/Release-iphoneos/newloc.app"
           test -d "$APP"
           test -f "$APP/MFi/certificate.p7b"
           test -f "$APP/MFi/identity.pk8"
           rm -rf build/Payload
           mkdir -p build/Payload
-          ditto "$APP" build/Payload/Reloc.app
-          (cd build && zip -qr Reloc.ipa Payload)
-          ls -lh build/Reloc.ipa
-          shasum -a 256 build/Reloc.ipa
+          ditto "$APP" build/Payload/newloc.app
+          (cd build && zip -qr newloc.ipa Payload)
+          ls -lh build/newloc.ipa
+          shasum -a 256 build/newloc.ipa
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: Reloc-unsigned-IPA
-          path: build/Reloc.ipa
+          name: newloc-unsigned-IPA
+          path: build/newloc.ipa
           retention-days: 30
           if-no-files-found: error
 
@@ -128,8 +128,8 @@ jobs:
             tag="latest"
           fi
           if gh release view "$tag" --repo "$repo" >/dev/null 2>&1; then
-            gh release upload "$tag" build/Reloc.ipa --clobber --repo "$repo"
+            gh release upload "$tag" build/newloc.ipa --clobber --repo "$repo"
           else
-            gh release create "$tag" build/Reloc.ipa --title "$tag" --generate-notes --repo "$repo"
+            gh release create "$tag" build/newloc.ipa --title "$tag" --generate-notes --repo "$repo"
           fi
           gh release view "$tag" --repo "$repo" --json tagName,url,assets
