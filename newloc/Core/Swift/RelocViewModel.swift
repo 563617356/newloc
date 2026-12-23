@@ -341,7 +341,7 @@ public final class RelocViewModel: ObservableObject {
     }
 
     /// True when the active target is > 15 km from the device's last known real location,
-    /// where iOS system location screening will reject accessory NMEA whenever Wi-Fi/Cell scanning runs.
+    /// where iOS `CLNmeaScreener` will reject accessory NMEA whenever Wi-Fi/Cell scanning runs.
     public var isDistantFromRealLocation: Bool {
         guard let real = lastKnownRealLocation else { return false }
         let expected = session?.currentComparisonLocation() ?? targetLocation
@@ -2536,7 +2536,7 @@ public final class RelocViewModel: ObservableObject {
         lockWatchdogTask = Task { @MainActor [weak self] in
             // Stage 1 (2.0s): boost valid NMEA stream to 5 Hz + non-destructive CoreLocation nudge.
             // Never emit void NMEA (quality=0) or tear down an active 0xFFFA endpoint here, as doing so
-            // drops external GPS authority and causes system location screening to lock onto real Wi-Fi/Cell fixes.
+            // drops external GPS authority and causes CLNMEAScreener to lock onto real Wi-Fi/Cell fixes.
             try? await Task.sleep(nanoseconds: 2_000_000_000)
             guard !Task.isCancelled, let self, self.snapshot.isRunning else { return }
             if !self.isAccessoryLocationConfirmed {
@@ -2556,7 +2556,7 @@ public final class RelocViewModel: ObservableObject {
                 self.keepAlive.nudgeLocationSubscription()
             }
 
-            // Stage 3 (8.0s): if valid NMEA has been ACKed for 8s without confirmation, system location screening
+            // Stage 3 (8.0s): if valid NMEA has been ACKed for 8s without confirmation, CLNMEAScreener
             // is blocking the jump — surface the 1-tap Location Services refresh banner cleanly.
             try? await Task.sleep(nanoseconds: 3_000_000_000)
             guard !Task.isCancelled, self.snapshot.isRunning else { return }
@@ -2650,7 +2650,7 @@ public final class RelocViewModel: ObservableObject {
         let distance = targetCL.distance(from: reportedCL)
         let isFreshFix = abs(telemetry.timestamp.timeIntervalSinceNow) < 10.0
 
-        // Detect iOS `locationd` system dead-reckoning dead-reckoning propagation when system location screening rejects NMEA:
+        // Detect iOS `locationd` @ClxADL dead-reckoning propagation when `CLNmeaScreener` rejects NMEA:
         // locationd keeps emitting `isProducedByAccessory == true` at the frozen prior coordinate while
         // `verticalAccuracy` inflates monotonically (~0.5 m/s) past 20 m.
         var isDeadReckoningFrozen = false
@@ -2726,7 +2726,7 @@ public final class RelocViewModel: ObservableObject {
         } else if isAccessoryLocationConfirmed {
             consecutiveLockLossCount += 1
             // Tolerate brief transient lag on tight turns (3 misses while still accessory-sourced;
-            // 2 misses if internal GPS took over; immediate hold if system dead-reckoning dead-reckoning froze).
+            // 2 misses if internal GPS took over; immediate hold if @ClxADL dead-reckoning froze).
             let requiredMisses = (telemetry.isProducedByAccessory == true) ? 3 : 2
             if !isDeadReckoningFrozen && consecutiveLockLossCount < requiredMisses {
                 return
@@ -2760,7 +2760,7 @@ public final class RelocViewModel: ObservableObject {
                     )
                 }
             } else if wasConfirmed && !isLocationRefreshGuideActive && !snapshot.activeSentences.isEmpty {
-                // Mid-session lock drift or system location screening dead-reckoning freeze: hold trajectory,
+                // Mid-session lock drift or `CLNmeaScreener` dead-reckoning freeze: hold trajectory,
                 // burst valid NMEA, and surface refresh banner immediately if screening blocked updates.
                 let reason = isDeadReckoningFrozen ? "dead_reckoning_screening_block" : "coordinate_drift"
                 appendEvent(ProtocolEvent(

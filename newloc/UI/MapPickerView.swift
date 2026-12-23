@@ -33,6 +33,7 @@ struct MapPickerView: View {
         case manualCoordinate
         case places
         case share(SharedFileItem)
+        case proxyRules
         case routeGoal
         case paceEditor
 
@@ -41,6 +42,7 @@ struct MapPickerView: View {
             case .manualCoordinate: return "manualCoordinate"
             case .places: return "places"
             case .share(let item): return "share-\(item.id.uuidString)"
+            case .proxyRules: return "proxyRules"
             case .routeGoal: return "routeGoal"
             case .paceEditor: return "paceEditor"
             }
@@ -269,6 +271,8 @@ struct MapPickerView: View {
                 )
             case .share(let item):
                 ActivityShareSheet(url: item.url)
+            case .proxyRules:
+                AntiSnapbackRulesSheet()
             case .routeGoal:
                 RouteGoalSheet(viewModel: viewModel)
                     .presentationDetents([.fraction(0.62), .large])
@@ -1187,6 +1191,17 @@ struct MapPickerView: View {
                 .font(.caption2)
                 .foregroundStyle(.primary)
                 .lineLimit(2)
+            Spacer(minLength: 4)
+            Button(L10n.tr("map.distant.rules_button")) {
+                RelocTheme.hapticLight()
+                activeSheet = .proxyRules
+            }
+            .font(.caption2.weight(.bold))
+            .padding(.horizontal, 9)
+            .padding(.vertical, 5)
+            .background(RelocTheme.amber.opacity(0.18), in: Capsule())
+            .foregroundStyle(RelocTheme.amber)
+            .buttonStyle(.plain)
         }
         .padding(9)
         .background(RelocTheme.amber.opacity(0.11), in: RoundedRectangle(cornerRadius: 12, style: .continuous))

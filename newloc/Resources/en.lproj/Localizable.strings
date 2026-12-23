@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "Open Apple Shortcuts";
 "settings.shortcuts.copy_prefs_title" = "Copy Location Services Deep-Link";
 "settings.shortcuts.copied" = "Copied";
-"settings.shortcuts.footer" = "Search newloc in the Shortcuts app to add these two actions. To chain Shortcuts' own Open URL action instead, pass prefs:root=Privacy&path=LOCATION after Start Location Session.";
+"settings.shortcuts.footer" = "Search newloc in the Shortcuts app to add these two actions. To chain Shortcuts' own Open URL action instead, pass prefs:root=Privacy&path=LOCATION after Start Virtual Location.";
 
 /* Map Picker */
 "map.search.placeholder" = "Search place or lat, lon";
@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "Verified external source (isProducedByAccessory = true). Safe to switch apps.";
 "map.live.waiting_sub.detail" = "MFi auth succeeded, but iOS hasn't subscribed to accessory GPS yet. Tap below for a 1-tap refresh (with 7s PiP timer).";
 "map.live.pending_lock.detail" = "NMEA connected, but iOS is still holding its cached location. Tap below for a 1-tap refresh (with 7s PiP timer).";
-"map.live.pending_lock.distant_detail" = "Target is more than 15 km from your current location. Tap refresh below to continue.";
+"map.live.pending_lock.distant_detail" = "Target is >15 km from your real location and blocked by iOS Wi-Fi/Cell screening (CLNmeaScreener). Tap refresh below; when using Airplane Mode, also turn Wi-Fi fully OFF in Settings → Wi-Fi (Control Center still scans), or use anti-snapback rules.";
 "map.live.refresh_button" = "1-Tap Refresh Location Services (PiP Guide)";
 "map.live.connecting" = "Creating local accessory channel & MFi auth…";
 "map.live.waking_sub" = "Authenticated. Waking system accessory GPS subscription…";
@@ -337,15 +337,15 @@
 "intent.param.auto_jump_settings" = "Auto-Jump to Location Services";
 "intent.prompt.choose_favorite" = "Which saved place would you like to locate?";
 
-"intent.start_favorite.title" = "Start Location Session";
-"intent.start_favorite.desc" = "Pick a saved place and start a location session with an optional refresh guide.";
+"intent.start_favorite.title" = "Start Virtual Location";
+"intent.start_favorite.desc" = "Pick a favorite, start virtual GPS, launch the 7s PiP refresh timer, and jump to iOS Location Services to clear cache (also outputs prefs: URL).";
 "intent.start_favorite.short" = "Start Location";
 "Locate ${place} and refresh cache" = "Locate ${place} and refresh cache";
 
-"intent.stop.title" = "Stop Location Session";
-"intent.stop.desc" = "End the current location session and restore the system location source.";
+"intent.stop.title" = "Stop Virtual Location";
+"intent.stop.desc" = "Disconnect the virtual accessory, launch the 7s restore PiP timer, and jump straight to iOS Location Services to clear residual cache.";
 "intent.stop.short" = "Stop Location";
-"End location session and restore source" = "End location session and restore source";
+"Stop virtual location and refresh cache" = "Stop virtual location and refresh cache";
 
 /* Joystick (Free-Roam) */
 "mode.joystick" = "Joystick";
@@ -385,15 +385,27 @@
 "route.status.brief_stop" = "Brief Pause (Traffic / Break)…";
 "route.status.moving_lap_goal" = "Simulating · Lap %d/%d";
 
-/* Distant Location Warning */
-"map.distant.warning" = "%@ from real GPS (>15 km): a longer refresh is recommended.";
+/* Distant Location Warning & Anti-Snapback Proxy Rules */
+"map.distant.warning" = "%@ from real GPS (>15 km): longer refresh or anti-snapback proxy rules recommended.";
+"map.distant.rules_button" = "Proxy Rules";
 "settings.refresh_countdown.title" = "PiP Refresh Countdown";
 "settings.refresh_countdown.auto" = "Auto (7s / 18s)";
 "settings.refresh_countdown.seconds" = "%d sec";
 "route.action.reverse" = "Reverse Route";
+"settings.proxy_rules.title" = "Anti-Snapback Proxy Rules";
+"settings.proxy_rules.subtitle" = "Safe gs-loc rules for Surge / Shadowrocket / Loon";
 "settings.shortcuts.route_summary" = "Pick a saved route and start trajectory simulation directly";
 "settings.shortcuts.coord_summary" = "Pass custom latitude/longitude (WGS-84 or GCJ-02) from automations";
 
+"proxy_rules.title" = "Anti-Snapback Rules";
+"proxy_rules.intro.title" = "Stabilize Long-Distance Locks (>15 km)";
+"proxy_rules.intro.body" = "Blocking Apple's gs-loc Wi-Fi/Cell verification endpoints prevents distant coordinates from snapping back without toggling Airplane Mode.";
+"proxy_rules.format.header" = "Rule Format";
+"proxy_rules.format.label" = "Proxy App";
+"proxy_rules.copy" = "Copy Rules";
+"proxy_rules.copied" = "Copied to Clipboard";
+"proxy_rules.export_file" = "Export Module / Plugin File";
+"proxy_rules.warning.footer" = "Only blocks gs-loc.apple.com and gs-loc-cn.apple.com. Do NOT blanket-block ls.apple.com, or Apple Maps tiles, search, and road routing will stop working.";
 
 /* Places Search, Grouping & Full Editor */
 "places.search.placeholder" = "Search saved places, groups, or routes";
@@ -432,5 +444,5 @@
 "intent.start_route.short" = "Start Route";
 "Start route ${route}" = "Start route ${route}";
 "intent.start_coord.title" = "Start Location at Coordinates";
-"intent.start_coord.desc" = "Start a location session at custom coordinates (WGS-84 or GCJ-02) for Shortcuts and automation.";
+"intent.start_coord.desc" = "Inject virtual GPS at custom latitude and longitude (supports WGS-84 and GCJ-02), ideal for Shortcuts and NFC automations.";
 "Locate at (${latitude}, ${longitude})" = "Locate at (${latitude}, ${longitude})";

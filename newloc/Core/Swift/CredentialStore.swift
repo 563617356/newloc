@@ -126,37 +126,46 @@ public enum ProxyRuleFormat: String, CaseIterable, Identifiable, Sendable {
         }
     }
 
-    /// Generates a minimal starter configuration for the selected proxy app.
-    /// The template contains no rules; add your own entries as needed.
+    /// Generates safe anti-snapback rules blocking only `gs-loc.apple.com` and `gs-loc-cn.apple.com`
+    /// while preserving `ls.apple.com` so MapKit, search, and road routing remain intact.
     public var content: String {
         switch self {
         case .surge, .shadowrocket:
             return """
-            #!name=newloc Rules
-            #!desc=Starter template. Add your own rules below.
+            #!name=Reloc Anti-Snapback
+            #!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.
 
             [Rule]
+            DOMAIN,gs-loc.apple.com,REJECT
+            DOMAIN,gs-loc-cn.apple.com,REJECT
             """
         case .loon:
             return """
-            #!name=newloc Rules
-            #!desc=Starter template. Add your own rules below.
+            #!name=Reloc Anti-Snapback
+            #!desc=Block Apple Wi-Fi/Cell location verification domains (gs-loc) to stabilize long-distance virtual GPS without breaking Apple Maps.
 
             [Rule]
+            DOMAIN,gs-loc.apple.com,REJECT
+            DOMAIN,gs-loc-cn.apple.com,REJECT
             """
         case .clash:
             return """
-            # newloc Rules
-            # Starter template. Add your own rules below.
-            rules:
+            # Reloc Anti-Snapback (Safe Subset - preserves Apple Maps)
+            # Clash / Stash / Mihomo:
+            - DOMAIN,gs-loc.apple.com,REJECT
+            - DOMAIN,gs-loc-cn.apple.com,REJECT
+
+            # Quantumult X:
+            host, gs-loc.apple.com, reject
+            host, gs-loc-cn.apple.com, reject
             """
         }
     }
 
     public func writeTemporaryFile() throws -> URL {
-        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("newlocRules", isDirectory: true)
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("RelocProxyRules", isDirectory: true)
         try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)
-        let url = dir.appendingPathComponent("newloc_rules.\(fileExtension)")
+        let url = dir.appendingPathComponent("Reloc_AntiSnapback.\(fileExtension)")
         try Data(content.utf8).write(to: url, options: .atomic)
         return url
     }

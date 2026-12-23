@@ -62,8 +62,8 @@
 "settings.apple_map_style" = "Apple 지도 스타일";
 "settings.appearance.footer" = "기본적으로 Apple 지도(MapKit)를 사용합니다. 순수 국제 WGS-84 타일이 필요하면 글로벌 스트리트, OpenStreetMap 또는 글로벌 위성 지도로 전환하세요.";
 "settings.section.shortcuts" = "단축어";
-"settings.shortcuts.start_summary" = "즐겨찾기 선택 → 위치 세션 시작";
-"settings.shortcuts.stop_summary" = "위치 세션 종료 → 시스템 위치 소스로 복원";
+"settings.shortcuts.start_summary" = "즐겨찾기 선택 → 가상 위치 시작 → 위치 서비스로 이동해 캐시 초기화";
+"settings.shortcuts.stop_summary" = "가상 위치 중지 → PiP 카운트다운 표시 및 위치 서비스로 이동해 실제 GPS 복원";
 "settings.shortcuts.open_app" = "Apple 단축어 열기";
 "settings.shortcuts.copy_prefs_title" = "위치 서비스 바로가기 URL 복사";
 "settings.shortcuts.copied" = "복사됨";
@@ -98,7 +98,7 @@
 "map.interrupted.title" = "이전 위치 세션이 중단됨";
 "map.interrupted.subtitle" = "마지막 위치 복원: %@";
 
-"map.stop_confirm.title" = "위치 세션을 종료하고 시스템 위치로 복원할까요?";
+"map.stop_confirm.title" = "가상 위치를 중지하고 실제 위치로 복원할까요?";
 "map.stop_confirm.button" = "중지 및 복원";
 "map.stop_confirm.message" = "중지하면 iOS가 기기의 실제 GPS 위치로 전환합니다.";
 
@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "시스템이 외장 소스(isProducedByAccessory = true)를 확인했습니다. 다른 앱으로 전환해도 됩니다.";
 "map.live.waiting_sub.detail" = "MFi 인증은 완료되었으나 시스템이 외장 GPS를 아직 구독하지 않았습니다. 아래 원탭 새로고침을 실행해 주세요.";
 "map.live.pending_lock.detail" = "NMEA 스트림이 연결되었으나 iOS가 기존 캐시 위치를 유지 중입니다. 아래 원탭 새로고침으로 강제 전환할 수 있습니다.";
-"map.live.pending_lock.distant_detail" = "목표가 현재 위치에서 15 km 이상 떨어져 있습니다. 아래 새로고침을 실행하세요.";
+"map.live.pending_lock.distant_detail" = "목표가 실제 위치에서 15 km 이상 떨어져 iOS Wi-Fi/기지국 검증(CLNmeaScreener)에 의해 차단되었습니다. 아래 새로고침을 실행하세요. 에어플레인 모드 사용 시 '설정 → Wi-Fi'에서 Wi-Fi를 완전히 끄거나(제어 센터 해제는 스캔 유지) 프록시 규칙을 함께 사용하세요.";
 "map.live.refresh_button" = "위치 서비스 원탭 새로고침 (PiP 안내)";
 "map.live.connecting" = "로컬 가상 액세서리 채널 생성 및 MFi 인증 중…";
 "map.live.waking_sub" = "인증 완료. 시스템 외장 GPS 구독 활성화 중…";
@@ -337,15 +337,15 @@
 "intent.param.auto_jump_settings" = "위치 서비스로 자동 이동";
 "intent.prompt.choose_favorite" = "어느 저장된 장소로 위치를 설정할까요?";
 
-"intent.start_favorite.title" = "위치 세션 시작";
-"intent.start_favorite.desc" = "즐겨찾기를 선택해 위치 세션을 시작하고, 필요 시 PiP 안내를 표시합니다.";
+"intent.start_favorite.title" = "가상 위치 시작";
+"intent.start_favorite.desc" = "즐겨찾기를 선택해 가상 GPS를 시작하고, 필요 시 PiP 안내를 띄워 iOS 위치 서비스로 이동합니다.";
 "intent.start_favorite.short" = "위치 시작";
 "Locate ${place} and refresh cache" = "${place} 위치 시작 및 캐시 새로고침";
 
-"intent.stop.title" = "위치 세션 중지";
-"intent.stop.desc" = "현재 위치 세션을 종료하고 시스템 위치 소스로 복원합니다.";
+"intent.stop.title" = "가상 위치 중지";
+"intent.stop.desc" = "가상 액세서리 연결을 해제하고 필요 시 PiP 안내를 띄워 실제 GPS로 복원합니다.";
 "intent.stop.short" = "위치 중지";
-"End location session and restore source" = "위치 세션 종료 및 위치 소스 복원";
+"Stop virtual location and refresh cache" = "가상 위치 중지 및 실제 위치 복원";
 
 /* 조이스틱 */
 "mode.joystick" = "조이스틱";
@@ -386,14 +386,26 @@
 "route.status.moving_lap_goal" = "경로 이동 중 · %d/%d바퀴";
 
 /* 장거리 경고 및 프록시 규칙 */
-"map.distant.warning" = "실제 위치에서 %@ 떨어짐 (>15 km): 긴 카운트다운을 권장합니다";
+"map.distant.warning" = "실제 위치에서 %@ 떨어짐 (>15 km): 긴 카운트다운 또는 프록시 규칙 사용을 권장합니다";
+"map.distant.rules_button" = "프록시 규칙";
 "settings.refresh_countdown.title" = "PiP 새로고침 카운트다운";
 "settings.refresh_countdown.auto" = "자동 (7s / 18s)";
 "settings.refresh_countdown.seconds" = "%d초";
 "route.action.reverse" = "경로 반전";
+"settings.proxy_rules.title" = "장거리 복귀 방지 프록시 규칙";
+"settings.proxy_rules.subtitle" = "Surge / Shadowrocket / Loon 안전 규칙";
 "settings.shortcuts.route_summary" = "저장된 경로를 선택해 경로 시뮬레이션을 바로 시작";
 "settings.shortcuts.coord_summary" = "사용자 지정 위도/경도(WGS-84 또는 GCJ-02)로 위치 주입";
 
+"proxy_rules.title" = "복귀 방지 프록시 규칙";
+"proxy_rules.intro.title" = "장거리 위치 잠금 안정화 (>15 km)";
+"proxy_rules.intro.body" = "Apple의 gs-loc Wi-Fi/기지국 검증 도메인만 차단하면 에어플레인 모드 없이도 장거리 위치가 원래 위치로 돌아가는 현상을 크게 줄일 수 있습니다.";
+"proxy_rules.format.header" = "규칙 형식";
+"proxy_rules.format.label" = "프록시 앱";
+"proxy_rules.copy" = "규칙 복사";
+"proxy_rules.copied" = "클립보드에 복사됨";
+"proxy_rules.export_file" = "모듈 / 플러그인 파일 내보내기";
+"proxy_rules.warning.footer" = "gs-loc.apple.com과 gs-loc-cn.apple.com만 차단합니다. ls.apple.com 전체를 차단하면 Apple 지도, 검색 및 경로 탐색이 작동하지 않으므로 피하세요.";
 
 /* 즐겨찾기 검색, 그룹 및 편집 */
 "places.search.placeholder" = "즐겨찾기, 그룹 또는 경로 검색";
@@ -432,5 +444,5 @@
 "intent.start_route.short" = "경로 시작";
 "Start route ${route}" = "${route} 경로 시작";
 "intent.start_coord.title" = "지정 좌표로 위치 시작";
-"intent.start_coord.desc" = "원하는 위도·경도(WGS-84 / GCJ-02 지원)로 위치 세션을 시작합니다.";
+"intent.start_coord.desc" = "원하는 위도·경도(WGS-84 / GCJ-02 지원)로 가상 GPS를 시작합니다.";
 "Locate at (${latitude}, ${longitude})" = "좌표 (${latitude}, ${longitude})로 위치 설정";

@@ -181,7 +181,7 @@ private func waitForForegroundWindow(timeoutSeconds: TimeInterval = 1.5) async {
     }
 }
 
-// MARK: - 1. Start Location Session (Favorite Place)
+// MARK: - 1. Start Virtual Location (Favorite Place)
 
 public struct StartFavoriteLocationIntent: AppIntent {
     public static var title: LocalizedStringResource = "intent.start_favorite.title"
@@ -341,7 +341,7 @@ public struct StartSavedRouteIntent: AppIntent {
     }
 }
 
-// MARK: - 3. Start Location Session at Custom Coordinate
+// MARK: - 3. Start Virtual Location at Custom Coordinate
 
 public struct StartCoordinateIntent: AppIntent {
     public static var title: LocalizedStringResource = "intent.start_coord.title"
@@ -445,7 +445,7 @@ public struct StartCoordinateIntent: AppIntent {
     }
 }
 
-// MARK: - 4. Stop Location Session & Restore System Location Services
+// MARK: - 4. Stop Virtual Location & Refresh System Location Services
 
 public struct StopLocationIntent: AppIntent {
     public static var title: LocalizedStringResource = "intent.stop.title"
@@ -459,7 +459,7 @@ public struct StopLocationIntent: AppIntent {
     public var showRefreshGuide: Bool
 
     public static var parameterSummary: some ParameterSummary {
-        Summary("End location session and restore source") {
+        Summary("Stop virtual location and refresh cache") {
             \.$autoJumpToLocationServices
             \.$showRefreshGuide
         }
@@ -519,11 +519,11 @@ public struct RelocAppShortcuts: AppShortcutsProvider {
             phrases: [
                 "Start \(.applicationName)",
                 "用 \(.applicationName) 开始定位",
-                "开始 \(.applicationName) 定位会话",
+                "开启 \(.applicationName) 虚拟定位",
                 "用 \(.applicationName) 開始定位",
-                "開始 \(.applicationName) 定位工作階段",
+                "開啟 \(.applicationName) 虛擬定位",
                 "\(.applicationName) で位置を開始",
-                "\(.applicationName) で位置情報を開始",
+                "\(.applicationName) で仮想位置を開始",
                 "\(.applicationName) 위치 시작",
             ],
             shortTitle: "intent.start_favorite.short",
@@ -545,9 +545,9 @@ public struct RelocAppShortcuts: AppShortcutsProvider {
             intent: StopLocationIntent(),
             phrases: [
                 "Stop \(.applicationName)",
-                "结束 \(.applicationName) 定位会话",
+                "关闭 \(.applicationName) 虚拟定位",
                 "停止 \(.applicationName) 定位",
-                "結束 \(.applicationName) 定位工作階段",
+                "關閉 \(.applicationName) 虛擬定位",
                 "\(.applicationName) の位置を停止",
                 "\(.applicationName) を停止",
                 "\(.applicationName) 위치 중지",

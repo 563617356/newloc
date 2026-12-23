@@ -1,7 +1,7 @@
 import SwiftUI
 import UIKit
 
-/// Sheet presenting a minimal proxy rule template for Surge / Shadowrocket / Loon / Clash.
+/// Sheet presenting safe anti-snapback proxy rules (gs-loc only, preserving Apple Maps) for Surge / Shadowrocket / Loon / Clash.
 struct AntiSnapbackRulesSheet: View {
     @Environment(\.dismiss) private var dismiss
     @State private var selectedFormat: ProxyRuleFormat = .surge
@@ -16,9 +16,9 @@ struct AntiSnapbackRulesSheet: View {
                     HStack(alignment: .top, spacing: 10) {
                         SettingsIconBadge(systemName: "shield.lefthalf.filled", color: RelocTheme.emerald)
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L10n.tr("settings.title"))
+                            Text(L10n.tr("proxy_rules.intro.title"))
                                 .font(.subheadline.weight(.semibold))
-                            Text("")
+                            Text(L10n.tr("proxy_rules.intro.body"))
                                 .font(.caption)
                                 .foregroundStyle(.secondary)
                         }
@@ -26,8 +26,8 @@ struct AntiSnapbackRulesSheet: View {
                     .padding(.vertical, 2)
                 }
 
-                Section(L10n.tr("settings.title")) {
-                    Picker(L10n.tr("settings.title"), selection: $selectedFormat) {
+                Section(L10n.tr("proxy_rules.format.header")) {
+                    Picker(L10n.tr("proxy_rules.format.label"), selection: $selectedFormat) {
                         ForEach(ProxyRuleFormat.allCases) { format in
                             Text(format.title).tag(format)
                         }
@@ -53,7 +53,7 @@ struct AntiSnapbackRulesSheet: View {
                     } label: {
                         HStack {
                             Label {
-                                Text(copiedToast ? L10n.tr("common.ok") : L10n.tr("common.ok"))
+                                Text(copiedToast ? L10n.tr("proxy_rules.copied") : L10n.tr("proxy_rules.copy"))
                                     .foregroundStyle(copiedToast ? RelocTheme.emerald : .primary)
                             } icon: {
                                 SettingsIconBadge(
@@ -76,7 +76,7 @@ struct AntiSnapbackRulesSheet: View {
                     } label: {
                         HStack {
                             Label {
-                                Text(L10n.tr("common.ok"))
+                                Text(L10n.tr("proxy_rules.export_file"))
                                     .foregroundStyle(.primary)
                             } icon: {
                                 SettingsIconBadge(systemName: "square.and.arrow.up", color: RelocTheme.violet)
@@ -88,10 +88,10 @@ struct AntiSnapbackRulesSheet: View {
                         }
                     }
                 } footer: {
-                    Text("")
+                    Text(L10n.tr("proxy_rules.warning.footer"))
                 }
             }
-            .navigationTitle(L10n.tr("settings.title"))
+            .navigationTitle(L10n.tr("proxy_rules.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
