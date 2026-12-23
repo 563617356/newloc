@@ -59,8 +59,8 @@ targets:
           - UIInterfaceOrientationPortraitUpsideDown
           - UIInterfaceOrientationLandscapeLeft
           - UIInterfaceOrientationLandscapeRight
-        NSLocationWhenInUseUsageDescription: Used during location injection to keep newloc running in the background and trigger system Location Services subscription.
-        NSLocationAlwaysAndWhenInUseUsageDescription: Used during location injection to keep newloc active in the background and prevent system suspension from dropping the simulated location.
+        NSLocationWhenInUseUsageDescription: newloc 使用定位显示当前位置并验证定位结果。
+        NSLocationAlwaysAndWhenInUseUsageDescription: newloc 使用定位显示当前位置并验证定位结果，在后台保持定位会话，停止后恢复真实定位。
         UIBackgroundModes:
           - location
           - audio

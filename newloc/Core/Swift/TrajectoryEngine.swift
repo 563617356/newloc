@@ -1565,7 +1565,7 @@ public final class TrajectoryDriver: @unchecked Sendable {
     }
 
     /// Holds trajectory progression in place if system CoreLocation stops accepting external NMEA
-    /// (e.g. `CLNmeaScreener` rejection or dead-reckoning stall) until lock is genuinely re-confirmed.
+    /// (e.g. system location screening rejection or dead-reckoning stall) until lock is genuinely re-confirmed.
     @discardableResult
     public func holdForRelock() -> Bool {
         lock.lock()
@@ -1835,7 +1835,7 @@ public final class TrajectoryDriver: @unchecked Sendable {
 
         // Derive emitted $GPRMC course & speed from actual geodesic displacement (prev -> cur)
         // whenever moving smoothly so $GPGGA position and $GPRMC velocity vector stay 100%
-        // kinematically consistent for iOS locationd / CLNmeaScreener Kalman filtering.
+        // kinematically consistent for iOS locationd / system location screening Kalman filtering.
         let prevPt = RoutePoint(
             latitude: previousEmitted.latitude,
             longitude: previousEmitted.longitude,
