@@ -43,6 +43,7 @@ jobs:
           test -n "$BIN"
           install -m 755 "$BIN" "$HOME/.local/bin/xcodegen"
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          export PATH="$HOME/.local/bin:$PATH"
           xcodegen --version
 
       - name: Restore MFi credentials
