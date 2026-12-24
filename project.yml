@@ -48,6 +48,7 @@ targets:
         LSSupportsOpeningDocumentsInPlace: false
         UIFileSharingEnabled: false
         UIApplicationSupportsIndirectInputEvents: true
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
         UIRequiresFullScreen: true
         UISupportedInterfaceOrientations:
