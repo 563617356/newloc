@@ -5,7 +5,6 @@ struct ConfigurationView: View {
     @ObservedObject var viewModel: RelocViewModel
     @Environment(\.openURL) private var openURL
     @State private var copiedPrefsURL = false
-    @State private var showProxyRulesSheet = false
     @State private var sharedFileItem: SharedFileItem?
 
     var body: some View {
@@ -89,30 +88,6 @@ struct ConfigurationView: View {
                             SettingsIconBadge(systemName: "clock.arrow.circlepath", color: RelocTheme.amber)
                         }
                     }
-
-                    Button {
-                        RelocTheme.hapticLight()
-                        showProxyRulesSheet = true
-                    } label: {
-                        HStack {
-                            Label {
-                                VStack(alignment: .leading, spacing: 2) {
-                                    Text(L10n.tr("settings.proxy_rules.title"))
-                                        .foregroundStyle(.primary)
-                                    Text(L10n.tr("settings.proxy_rules.subtitle"))
-                                        .font(.caption)
-                                        .foregroundStyle(.secondary)
-                                }
-                            } icon: {
-                                SettingsIconBadge(systemName: "shield.lefthalf.filled", color: RelocTheme.emerald)
-                            }
-                            Spacer()
-                            Image(systemName: "chevron.forward")
-                                .font(.caption.weight(.semibold))
-                                .foregroundStyle(.tertiary)
-                        }
-                    }
-                    .tint(.primary)
 
                     HStack(spacing: 10) {
                         Label {
@@ -374,9 +349,6 @@ struct ConfigurationView: View {
             .navigationBarTitleDisplayMode(.inline)
             .sheet(item: $sharedFileItem) { item in
                 ActivityShareSheet(url: item.url)
-            }
-            .sheet(isPresented: $showProxyRulesSheet) {
-                AntiSnapbackRulesSheet()
             }
         }
     }

@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "فتح اختصارات Apple";
 "settings.shortcuts.copy_prefs_title" = "نسخ الرابط المعمّق لخدمات الموقع";
 "settings.shortcuts.copied" = "تم النسخ";
-"settings.shortcuts.footer" = "ابحث عن newloc في تطبيق الاختصارات لإضافة هذين الإجراءين. لاستخدام إجراء فتح الرابط الخاص بالاختصارات بدلاً من ذلك، مرّر prefs:root=Privacy&path=LOCATION بعد بدء الموقع الافتراضي.";
+"settings.shortcuts.footer" = "ابحث عن newloc في تطبيق الاختصارات لإضافة هذين الإجراءين.";
 
 /* Map Picker */
 "map.search.placeholder" = "ابحث عن مكان أو خط العرض، خط الطول";
@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "تم التحقق من المصدر الخارجي (isProducedByAccessory = true). آمن التبديل بين التطبيقات.";
 "map.live.waiting_sub.detail" = "نجحت مصادقة MFi، لكن iOS لم يشترك في GPS الإكسسوار بعد. انقر أدناه للتحديث بنقرة واحدة (مع مؤقت PiP 7 ثوانٍ).";
 "map.live.pending_lock.detail" = "متصل بـ NMEA، لكن iOS لا يزال يحتفظ بموقعه المؤقت. انقر أدناه للتحديث بنقرة واحدة (مع مؤقت PiP 7 ثوانٍ).";
-"map.live.pending_lock.distant_detail" = "الهدف يبعد أكثر من 15 كم عن موقعك الحقيقي ومحجوب بواسطة فلترة Wi-Fi/شبكة iOS (CLNmeaScreener). انقر على التحديث أدناه؛ عند استخدام وضع الطيران، أوقف Wi-Fi تمامًا من الإعدادات ← Wi-Fi (مركز التحكم لا يزال يمسح)، أو استخدم قواعد منع الارتداد.";
+"map.live.pending_lock.distant_detail" = "الهدف يبعد أكثر من 15 كم عن موقعك الحالي. انقر على التحديث أدناه للمتابعة.";
 "map.live.refresh_button" = "تحديث خدمات الموقع بنقرة واحدة (دليل PiP)";
 "map.live.connecting" = "جارٍ إنشاء قناة الإكسسوار المحلية ومصادقة MFi…";
 "map.live.waking_sub" = "تمت المصادقة. جارٍ إيقاظ اشتراك GPS الإكسسوار…";
@@ -324,11 +324,11 @@
 "error.mfi_unavailable" = "مكوّن مصادقة الإكسسوار المدمج غير متاح. يرجى إعادة تثبيت التطبيق.";
 "error.virtual.no_framework" = "تعذّر تحميل CoreAccessories على إصدار iOS هذا.";
 "error.virtual.no_client" = "لم يُعثر على ACCTransportClient متوافق مع إصدار iOS هذا.";
-"error.virtual.incompatible_abi" = "واجهة الإكسسوار الافتراضي غير متوافقة: %@";
-"error.virtual.socketpair" = "فشل socketpair الإكسسوار الافتراضي: %s";
-"error.virtual.create_conn" = "رفض النظام إنشاء اتصال الإكسسوار الافتراضي. تحقق من سجلات البروتوكول.";
-"error.virtual.create_endpoint" = "رفض النظام إنشاء أو نشر نقطة iAP2 الافتراضية.";
-"error.virtual.no_detection" = "لم تُعِد نقطة النهاية الافتراضية استجابة اكتشاف iAP2.";
+"error.virtual.incompatible_abi" = "واجهة الإكسسوار غير متوافقة: %@";
+"error.virtual.socketpair" = "فشل socketpair الإكسسوار: %s";
+"error.virtual.create_conn" = "رفض النظام إنشاء اتصال الإكسسوار. تحقق من سجلات البروتوكول.";
+"error.virtual.create_endpoint" = "رفض النظام إنشاء أو نشر نقطة iAP2.";
+"error.virtual.no_detection" = "لم تُعِد نقطة النهاية استجابة اكتشاف iAP2.";
 
 /* App Intents & Shortcuts */
 "intent.error.permission_denied" = "لا يملك newloc صلاحية الموقع. افتح newloc واضبط الوصول إلى الموقع على \"دائمًا\" في إعدادات iOS.";
@@ -337,15 +337,15 @@
 "intent.param.auto_jump_settings" = "الانتقال التلقائي إلى خدمات الموقع";
 "intent.prompt.choose_favorite" = "أي مكان محفوظ تريد تحديد موقعه؟";
 
-"intent.start_favorite.title" = "بدء الموقع الافتراضي";
-"intent.start_favorite.desc" = "اختر مفضلة، وابدأ GPS الافتراضي، وشغّل مؤقت PiP للتحديث 7 ثوانٍ، وانتقل إلى خدمات موقع iOS لمسح الذاكرة المؤقتة (يُخرج أيضًا prefs: URL).";
+"intent.start_favorite.title" = "بدء جلسة الموقع";
+"intent.start_favorite.desc" = "اختر مكانًا محفوظًا وابدأ جلسة الموقع مع دليل تحديث اختياري.";
 "intent.start_favorite.short" = "بدء الموقع";
 "Locate ${place} and refresh cache" = "تحديد موقع ${place} وتحديث الذاكرة المؤقتة";
 
-"intent.stop.title" = "إيقاف الموقع الافتراضي";
-"intent.stop.desc" = "افصل الإكسسوار الافتراضي، وشغّل مؤقت PiP للاستعادة 7 ثوانٍ، وانتقل مباشرة إلى خدمات موقع iOS لمسح الذاكرة المؤقتة المتبقية.";
+"intent.stop.title" = "إنهاء جلسة الموقع";
+"intent.stop.desc" = "أنهِ جلسة الموقع الحالية وأعد نظام الموقع إلى مصدره.";
 "intent.stop.short" = "إيقاف الموقع";
-"Stop virtual location and refresh cache" = "إيقاف الموقع الافتراضي وتحديث الذاكرة المؤقتة";
+"End location session and restore source" = "إنهاء جلسة الموقع واستعادة المصدر";
 
 /* Joystick (Free-Roam) */
 "mode.joystick" = "ذراع التحكم";
@@ -385,27 +385,15 @@
 "route.status.brief_stop" = "توقف قصير (مرور / استراحة)…";
 "route.status.moving_lap_goal" = "جارٍ المحاكاة · الدورة %d/%d";
 
-/* Distant Location Warning & Anti-Snapback Proxy Rules */
-"map.distant.warning" = "%@ من GPS الحقيقي (>15 كم): يُنصح بتحديث أطول أو قواعد وكيل منع الارتداد.";
-"map.distant.rules_button" = "قواعد الوكيل";
+/* Distant Location Warning */
+"map.distant.warning" = "%@ من GPS الحقيقي (>15 كم): يُنصح بتحديث أطول.";
 "settings.refresh_countdown.title" = "عداد تحديث PiP";
 "settings.refresh_countdown.auto" = "تلقائي (7 ث / 18 ث)";
 "settings.refresh_countdown.seconds" = "%d ثانية";
 "route.action.reverse" = "عكس المسار";
-"settings.proxy_rules.title" = "قواعد وكيل منع الارتداد";
-"settings.proxy_rules.subtitle" = "قواعد gs-loc آمنة لـ Surge / Shadowrocket / Loon";
 "settings.shortcuts.route_summary" = "اختر مسارًا محفوظًا وابدأ محاكاة المسار مباشرة";
 "settings.shortcuts.coord_summary" = "مرّر خط عرض/طول مخصص (WGS-84 أو GCJ-02) من الأتمتة";
 
-"proxy_rules.title" = "قواعد منع الارتداد";
-"proxy_rules.intro.title" = "استقرار الأقفال بعيدة المدى (>15 كم)";
-"proxy_rules.intro.body" = "حجب نقاط التحقق من Wi-Fi/الشبكة الخاصة بـ Apple gs-loc يمنع الإحداثيات البعيدة من الارتداد دون تبديل وضع الطيران.";
-"proxy_rules.format.header" = "تنسيق القاعدة";
-"proxy_rules.format.label" = "تطبيق الوكيل";
-"proxy_rules.copy" = "نسخ القواعد";
-"proxy_rules.copied" = "تم النسخ إلى الحافظة";
-"proxy_rules.export_file" = "تصدير ملف الوحدة / الإضافة";
-"proxy_rules.warning.footer" = "يحجب فقط gs-loc.apple.com وgs-loc-cn.apple.com. لا تحجب ls.apple.com بشكل شامل، وإلا ستتوقف بلاطات خرائط Apple والبحث وتوجيه الطرق.";
 
 /* Places Search, Grouping & Full Editor */
 "places.search.placeholder" = "ابحث في الأماكن والمجموعات والمسارات المحفوظة";
@@ -444,5 +432,5 @@
 "intent.start_route.short" = "بدء المسار";
 "Start route ${route}" = "بدء المسار ${route}";
 "intent.start_coord.title" = "بدء الموقع عند الإحداثيات";
-"intent.start_coord.desc" = "حقن GPS افتراضي عند خط عرض وطول مخصصين (يدعم WGS-84 وGCJ-02)، مثالي لاختصارات وأتمتة NFC.";
+"intent.start_coord.desc" = "ابدأ جلسة موقع عند إحداثيات مخصصة (WGS-84 أو GCJ-02) للاختصارات والأتمتة.";
 "Locate at (${latitude}, ${longitude})" = "تحديد الموقع عند (${latitude}, ${longitude})";

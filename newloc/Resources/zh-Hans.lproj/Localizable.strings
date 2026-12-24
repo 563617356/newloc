@@ -67,7 +67,7 @@
 "settings.shortcuts.open_app" = "打开 Apple「快捷指令」";
 "settings.shortcuts.copy_prefs_title" = "复制系统定位页直达链接";
 "settings.shortcuts.copied" = "已复制";
-"settings.shortcuts.footer" = "在「快捷指令」App 搜索 newloc 即可添加以上两个指令；若需在快捷指令里自行拼接跳转，可在「开始虚拟定位」后接「打开 URL」并传入 prefs:root=Privacy&path=LOCATION。";
+"settings.shortcuts.footer" = "在「快捷指令」App 搜索 newloc 即可添加以上两个指令。";
 
 /* Map Picker */
 "map.search.placeholder" = "搜索地点或输入 纬度, 经度";
@@ -120,7 +120,7 @@
 "map.live.confirmed.subtitle" = "系统已确认外设来源（isProducedByAccessory = true），可直接切去任意 App";
 "map.live.waiting_sub.detail" = "MFi 鉴权已通过，但系统尚未订阅外设 GPS。点击下方一键刷新（含悬浮 7 秒倒计时）即可唤醒订阅。";
 "map.live.pending_lock.detail" = "NMEA 已连通，但系统仍在沿用本机缓存定位。点击下方一键刷新（含悬浮 7 秒倒计时）即可 100% 强制切换。";
-"map.live.pending_lock.distant_detail" = "目标距真实位置 >15 km，已被系统 Wi-Fi / 基站筛选（CLNmeaScreener）拦截。点击下方一键刷新；开启飞行模式时请同时在系统「设置 → 无线局域网」彻底关闭 Wi-Fi（控制中心仅断开仍会扫描），或配合防回弹规则使用。";
+"map.live.pending_lock.distant_detail" = "目标距当前位置超过 15 km，点击下方一键刷新后可继续。";
 "map.live.refresh_button" = "一键刷新定位服务（浮窗指引）";
 "map.live.connecting" = "正在建立本机外设通道并完成 MFi 鉴权…";
 "map.live.waking_sub" = "鉴权成功，正在自动唤醒系统外设 GPS 订阅…";
@@ -337,15 +337,15 @@
 "intent.param.auto_jump_settings" = "自动跳转系统定位页";
 "intent.prompt.choose_favorite" = "请选择要定位的收藏地点";
 
-"intent.start_favorite.title" = "开始虚拟定位";
-"intent.start_favorite.desc" = "选择收藏地点并启动虚拟定位，同时拉起 7 秒刷新倒计时并跳转系统「定位服务」开关页清除缓存（同时输出 prefs: 链接）。";
+"intent.start_favorite.title" = "开始定位会话";
+"intent.start_favorite.desc" = "选择收藏地点并启动定位会话，可显示刷新引导。";
 "intent.start_favorite.short" = "开始定位";
 "Locate ${place} and refresh cache" = "定位到 ${place} 并刷新缓存";
 
-"intent.stop.title" = "关闭虚拟定位";
-"intent.stop.desc" = "断开虚拟外设定位，拉起 7 秒恢复倒计时浮窗并直接跳转系统「定位服务」页清除残留缓存恢复真实 GPS。";
+"intent.stop.title" = "结束定位会话";
+"intent.stop.desc" = "结束当前定位会话并恢复系统定位来源。";
 "intent.stop.short" = "关闭定位";
-"Stop virtual location and refresh cache" = "关闭虚拟定位并刷新恢复";
+"End location session and restore source" = "结束定位会话并恢复定位来源";
 
 /* 虚拟摇杆 */
 "mode.joystick" = "摇杆";
@@ -386,26 +386,14 @@
 "route.status.moving_lap_goal" = "轨迹模拟中 · 第 %d/%d 圈";
 
 /* 远距离预警与防回弹代理规则 */
-"map.distant.warning" = "距当前真实位置 %@（>15 km），建议使用更长刷新倒计时或防回弹规则";
-"map.distant.rules_button" = "防回弹规则";
+"map.distant.warning" = "距当前真实位置 %@（>15 km），建议延长刷新倒计时。";
 "settings.refresh_countdown.title" = "刷新浮窗倒计时";
 "settings.refresh_countdown.auto" = "自动 (7s / 18s)";
 "settings.refresh_countdown.seconds" = "%d 秒";
 "route.action.reverse" = "反向路线";
-"settings.proxy_rules.title" = "远距离防回弹代理规则";
-"settings.proxy_rules.subtitle" = "Surge / 小火箭 / Loon 安全规则（不破坏地图）";
 "settings.shortcuts.route_summary" = "选择已收藏路线并直接启动轨迹模拟";
 "settings.shortcuts.coord_summary" = "支持直接传入任意经纬度（WGS-84 或 GCJ-02）联动自动化";
 
-"proxy_rules.title" = "防回弹代理规则";
-"proxy_rules.intro.title" = "稳定锁定远距离坐标（>15 km）";
-"proxy_rules.intro.body" = "仅屏蔽苹果 gs-loc Wi-Fi/基站辅助校验域名，可在不开启飞行模式的情况下大幅降低远距离回弹概率。";
-"proxy_rules.format.header" = "规则格式";
-"proxy_rules.format.label" = "代理软件";
-"proxy_rules.copy" = "一键复制规则";
-"proxy_rules.copied" = "已复制到剪贴板";
-"proxy_rules.export_file" = "导出模块 / 插件文件";
-"proxy_rules.warning.footer" = "仅屏蔽 gs-loc.apple.com 与 gs-loc-cn.apple.com。请勿整段屏蔽 ls.apple.com，否则会导致 Apple 地图底图、地点搜索与道路规划失效。";
 
 /* 收藏搜索、分组与完整编辑 */
 "places.search.placeholder" = "搜索收藏、分组或路线";
@@ -444,5 +432,5 @@
 "intent.start_route.short" = "开始轨迹";
 "Start route ${route}" = "启动路线 ${route}";
 "intent.start_coord.title" = "指定坐标定位";
-"intent.start_coord.desc" = "按自定义经纬度（支持 WGS-84 与 GCJ-02）启动虚拟外设定位，适合自动化与 NFC 联动。";
+"intent.start_coord.desc" = "按自定义经纬度（支持 WGS-84 与 GCJ-02）启动定位会话，适合自动化与 NFC 联动。";
 "Locate at (${latitude}, ${longitude})" = "定位到坐标 (${latitude}, ${longitude})";
