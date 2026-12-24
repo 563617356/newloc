@@ -179,7 +179,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/newloc.app build/Payload
 (cd build && zip -qr newloc.ipa Payload)
 ```
 
-هيّئ توقيعك في Xcode للتثبيت المباشر، أو وقّع ملف `build/newloc.ipa` المُعبَّأ يدويًا. معرف Bundle هو `dev.newloc.ios` والاسم المعروض `newloc`.
+هيّئ توقيعك في Xcode للتثبيت المباشر، أو وقّع ملف `build/newloc.ipa` المُعبَّأ يدويًا. معرف Bundle هو `com.pushxin` والاسم المعروض `newloc`.
 
 ---
 

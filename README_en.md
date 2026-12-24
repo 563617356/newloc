@@ -179,7 +179,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/newloc.app build/Payload
 (cd build && zip -qr newloc.ipa Payload)
 ```
 
-Configure your own signing identity in Xcode to install directly, or sign `build/newloc.ipa` with your preferred signing tool. The Bundle ID is `dev.newloc.ios` and display name is `newloc`.
+Configure your own signing identity in Xcode to install directly, or sign `build/newloc.ipa` with your preferred signing tool. The Bundle ID is `com.pushxin` and display name is `newloc`.
 
 ---
 

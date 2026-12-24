@@ -65,7 +65,7 @@ targets:
           - location
           - audio
         CFBundleURLTypes:
-          - CFBundleURLName: dev.newloc.ios
+          - CFBundleURLName: com.pushxin
             CFBundleURLSchemes:
               - newloc
         CFBundleDocumentTypes:
@@ -91,7 +91,7 @@ targets:
                 - application/gpx+xml
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: dev.newloc.ios
+        PRODUCT_BUNDLE_IDENTIFIER: com.pushxin
         PRODUCT_NAME: newloc
         SWIFT_OBJC_BRIDGING_HEADER: newloc/Core/ObjC/newloc-Bridging-Header.h
         INFOPLIST_FILE: newloc/Info.plist

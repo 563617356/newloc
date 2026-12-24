@@ -179,7 +179,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/newloc.app build/Payload
 (cd build && zip -qr newloc.ipa Payload)
 ```
 
-Xcode でご自身の署名を設定して直接インストールするか、生成された `build/newloc.ipa` を署名してインストールしてください。Bundle ID は `dev.newloc.ios`、表示名は `newloc` です。
+Xcode でご自身の署名を設定して直接インストールするか、生成された `build/newloc.ipa` を署名してインストールしてください。Bundle ID は `com.pushxin`、表示名は `newloc` です。
 
 ---
 

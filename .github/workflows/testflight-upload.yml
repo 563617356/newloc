@@ -1,0 +1,219 @@
+name: Upload Internal TestFlight
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: macos-15
+    timeout-minutes: 40
+
+    env:
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_API_KEY: ${{ secrets.ASC_API_KEY }}
+      BUNDLE_ID: com.pushxin
+      BUNDLE_ID_RESOURCE_ID: ZYJ83S23BC
+      TEAM_ID: 26Z6SM549H
+      KEYCHAIN_PASS: newloc-ci-pass
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Select Xcode 26.3
+        run: |
+          sudo xcode-select -s /Applications/Xcode_26.3.app/Contents/Developer
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Restore MFi credentials
+        env:
+          MFI_CERT_B64: ${{ secrets.MFI_CERT_P7B_B64 }}
+          MFI_KEY_B64: ${{ secrets.MFI_KEY_PK8_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${MFI_CERT_B64:-}" ] || [ -z "${MFI_KEY_B64:-}" ]; then
+            echo "::error::Missing MFI_CERT_P7B_B64 / MFI_KEY_PK8_B64"
+            exit 1
+          fi
+          python3 - <<'PY'
+          import base64, os
+          for env, path in (
+              ("MFI_CERT_B64", "newloc/Resources/MFi/certificate.p7b"),
+              ("MFI_KEY_B64", "newloc/Resources/MFi/identity.pk8"),
+          ):
+              data = base64.b64decode(os.environ[env], validate=True)
+              with open(path, "wb") as f:
+                  f.write(data)
+              print("restored", path, len(data))
+          PY
+          openssl pkcs7 -inform DER -in newloc/Resources/MFi/certificate.p7b -print_certs -noout
+
+      - name: Create ASC distribution certificate and profile
+        run: |
+          set -euo pipefail
+          mkdir -p ~/.appstoreconnect/private_keys
+          printf '%s' "$ASC_API_KEY" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          chmod 600 ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+
+          python3 - <<'PY'
+          import base64, json, os, subprocess, sys, time, urllib.request, urllib.error
+
+          ISSUER = os.environ["ASC_ISSUER_ID"]
+          KEY_ID = os.environ["ASC_KEY_ID"]
+          KEY_FILE = os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{KEY_ID}.p8")
+          API = "https://api.appstoreconnect.apple.com/v1"
+
+          def b64u(b):
+              return base64.urlsafe_b64encode(b).rstrip(b"=").decode()
+
+          def make_token():
+              now = int(time.time())
+              header = b64u(json.dumps({"alg": "ES256", "kid": KEY_ID, "typ": "JWT"}, separators=(",", ":")).encode())
+              payload = b64u(json.dumps({"iss": ISSUER, "iat": now, "exp": now + 1200, "aud": "appstoreconnect-v1"}, separators=(",", ":")).encode())
+              signing_input = f"{header}.{payload}".encode()
+              sig = subprocess.run(["openssl", "dgst", "-sha256", "-sign", KEY_FILE], input=signing_input, capture_output=True, check=True).stdout
+              assert sig[0] == 0x30
+              i = 2
+              if sig[1] & 0x80:
+                  i = 2 + (sig[1] & 0x7F)
+              assert sig[i] == 0x02
+              rl = sig[i + 1]; r = sig[i + 2:i + 2 + rl]; i += 2 + rl
+              assert sig[i] == 0x02
+              sl = sig[i + 1]; s = sig[i + 2:i + 2 + sl]
+              r = r.lstrip(b"\x00").rjust(32, b"\x00")
+              s = s.lstrip(b"\x00").rjust(32, b"\x00")
+              return f"{header}.{payload}.{b64u(r + s)}"
+
+          TOKEN = make_token()
+
+          def request(method, path, body=None):
+              data = json.dumps(body).encode() if body is not None else None
+              headers = {"Authorization": f"Bearer {TOKEN}"}
+              if data is not None:
+                  headers["Content-Type"] = "application/json"
+              req = urllib.request.Request(path if path.startswith("http") else API + path, data=data, headers=headers, method=method)
+              try:
+                  with urllib.request.urlopen(req) as resp:
+                      raw = resp.read()
+                      try:
+                          return json.loads(raw)
+                      except Exception:
+                          return raw
+              except urllib.error.HTTPError as e:
+                  print("HTTP", e.code, e.read().decode(), file=sys.stderr)
+                  raise
+
+          # 1) Generate key + CSR
+          subprocess.run(["openssl", "genrsa", "-out", "/tmp/ci_key.pem", "2048"], check=True, capture_output=True)
+          subprocess.run(["openssl", "req", "-new", "-key", "/tmp/ci_key.pem", "-out", "/tmp/ci.csr", "-subj", "/CN=newloc CI Distribution"], check=True, capture_output=True)
+          csr_der = subprocess.run(["openssl", "req", "-in", "/tmp/ci.csr", "-outform", "DER"], check=True, capture_output=True).stdout
+          csr_b64 = base64.b64encode(csr_der).decode()
+
+          # 2) Create Apple Distribution certificate
+          cert_res = request("POST", "/certificates", {"data": {"type": "certificates", "attributes": {"certificateType": "DISTRIBUTION", "csrContent": csr_b64}}})
+          cert_id = cert_res["data"]["id"]
+          cert_der = base64.b64decode(cert_res["data"]["attributes"]["certificateContent"])
+          open("/tmp/ci_dist.cer", "wb").write(cert_der)
+          print("Created certificate:", cert_id)
+
+          # 3) Bundle certificate + private key into P12 and import into temporary keychain
+          subprocess.run(["openssl", "x509", "-inform", "DER", "-in", "/tmp/ci_dist.cer", "-out", "/tmp/ci_dist.pem"], check=True)
+          subprocess.run(["openssl", "pkcs12", "-export", "-inkey", "/tmp/ci_key.pem", "-in", "/tmp/ci_dist.pem", "-out", "/tmp/ci_dist.p12", "-passout", "pass:ci-pass"], check=True, capture_output=True)
+          kc = os.path.expanduser("~/Library/Keychains/newloc-ci.keychain-db")
+          kp = os.environ["KEYCHAIN_PASS"]
+          for cmd in (
+              ["security", "create-keychain", "-p", kp, kc],
+              ["security", "unlock-keychain", "-p", kp, kc],
+              ["security", "import", "/tmp/ci_dist.p12", "-k", kc, "-P", "ci-pass", "-A"],
+              ["security", "set-key-partition-list", "-S", "apple-tool:,apple:,codesign:", "-s", "-k", kp, kc],
+              ["security", "list-keychains", "-d", "user", "-s", kc],
+          ):
+              subprocess.run(cmd, check=True, capture_output=True)
+
+          # 4) Create App Store provisioning profile
+          prof_res = request("POST", "/profiles", {
+              "data": {
+                  "type": "profiles",
+                  "attributes": {"name": "newloc CI App Store", "profileType": "IOS_APP_STORE"},
+                  "relationships": {
+                      "bundleId": {"data": {"type": "bundleIds", "id": os.environ["BUNDLE_ID_RESOURCE_ID"]}},
+                      "certificates": {"data": [{"type": "certificates", "id": cert_id}]},
+                  },
+              }
+          })
+          prof = prof_res["data"]["attributes"]
+          prof_uuid = prof["uuid"]
+          prof_path = os.path.expanduser(f"~/Library/MobileDevice/Provisioning Profiles/{prof_uuid}.mobileprovision")
+          open(prof_path, "wb").write(base64.b64decode(prof["profileContent"]))
+          open("/tmp/ci_profile_uuid.txt", "w").write(prof_uuid)
+          print("Created profile:", prof_uuid, "->", prof_path)
+          PY
+
+      - name: Generate project and archive
+        run: |
+          set -euo pipefail
+          xcodegen generate --spec project.yml
+          PROFILE_UUID=$(cat /tmp/ci_profile_uuid.txt)
+          xcodebuild -project newloc.xcodeproj -scheme newloc -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath /tmp/newloc_ci.xcarchive \
+            CODE_SIGN_STYLE=Manual \
+            CODE_SIGN_IDENTITY="Apple Distribution" \
+            PROVISIONING_PROFILE_SPECIFIER="newloc CI App Store" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $HOME/Library/Keychains/newloc-ci.keychain-db" \
+            archive 2>&1 | tail -40
+
+      - name: Export App Store IPA
+        run: |
+          set -euo pipefail
+          PROFILE_UUID=$(cat /tmp/ci_profile_uuid.txt)
+          cat > /tmp/ci_export.plist <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+              <key>method</key>
+              <string>app-store</string>
+              <key>signingStyle</key>
+              <string>manual</string>
+              <key>teamID</key>
+              <string>${TEAM_ID}</string>
+              <key>provisioningProfiles</key>
+              <dict>
+                  <key>${BUNDLE_ID}</key>
+                  <string>${PROFILE_UUID}</string>
+              </dict>
+              <key>uploadSymbols</key>
+              <true/>
+              <key>uploadBitcode</key>
+              <false/>
+          </dict>
+          </plist>
+          EOF
+          mkdir -p /tmp/ci_export
+          xcodebuild -exportArchive -archivePath /tmp/newloc_ci.xcarchive \
+            -exportPath /tmp/ci_export -exportOptionsPlist /tmp/ci_export.plist 2>&1 | tail -30
+          ls -lh /tmp/ci_export/
+
+      - name: Upload to TestFlight
+        run: |
+          xcrun altool --upload-app --type ios \
+            --file /tmp/ci_export/newloc.ipa \
+            --apiKey "$ASC_KEY_ID" --apiIssuer "$ASC_ISSUER_ID"
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: newloc-testflight-ipa
+          path: /tmp/ci_export/newloc.ipa
+          retention-days: 14

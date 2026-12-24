@@ -179,7 +179,7 @@ ditto build/DerivedData/Build/Products/Release-iphoneos/newloc.app build/Payload
 (cd build && zip -qr newloc.ipa Payload)
 ```
 
-在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/newloc.ipa` 自行签名安装。应用 Bundle ID 为 `dev.newloc.ios`，显示名称为 `newloc`。
+在 Xcode 中配置自己的签名直接安装，或对打包后的 `build/newloc.ipa` 自行签名安装。应用 Bundle ID 为 `com.pushxin`，显示名称为 `newloc`。
 
 ---
 
