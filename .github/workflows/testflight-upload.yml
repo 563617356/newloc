@@ -149,11 +149,17 @@ jobs:
           ):
               subprocess.run(cmd, check=True, capture_output=True)
 
-          # 4) Create App Store provisioning profile
+          # 4) Delete duplicate CI profiles, then create App Store provisioning profile
+          PROFILE_NAME = "newloc CI App Store"
+          for p in request("GET", "/profiles")["data"]:
+              if p["attributes"]["name"] == PROFILE_NAME:
+                  request("DELETE", "/profiles/" + p["id"])
+                  print("Deleted stale profile:", p["id"])
+
           prof_res = request("POST", "/profiles", {
               "data": {
                   "type": "profiles",
-                  "attributes": {"name": "newloc CI App Store", "profileType": "IOS_APP_STORE"},
+                  "attributes": {"name": PROFILE_NAME, "profileType": "IOS_APP_STORE"},
                   "relationships": {
                       "bundleId": {"data": {"type": "bundleIds", "id": os.environ["BUNDLE_ID_RESOURCE_ID"]}},
                       "certificates": {"data": [{"type": "certificates", "id": cert_id}]},
