@@ -17,6 +17,7 @@ jobs:
       ASC_API_KEY: ${{ secrets.ASC_API_KEY }}
       BUNDLE_ID: com.pushxin
       BUNDLE_ID_RESOURCE_ID: ZYJ83S23BC
+      KEEP_CERT_ID: CYRP3G9RS2
       TEAM_ID: 26Z6SM549H
       KEYCHAIN_PASS: newloc-ci-pass
 
@@ -113,6 +114,14 @@ jobs:
                   print("HTTP", e.code, e.read().decode(), file=sys.stderr)
                   raise
 
+          # 0) Remove stale CI-created distribution certificates to avoid Apple's cert limit
+          certs = request("GET", "/certificates?filter[certificateType]=DISTRIBUTION")["data"]
+          keep = os.environ.get("KEEP_CERT_ID", "")
+          for c in certs:
+              if c["id"] != keep:
+                  request("DELETE", "/certificates/" + c["id"])
+                  print("Deleted stale certificate:", c["id"])
+
           # 1) Generate key + CSR
           subprocess.run(["openssl", "genrsa", "-out", "/tmp/ci_key.pem", "2048"], check=True, capture_output=True)
           subprocess.run(["openssl", "req", "-new", "-key", "/tmp/ci_key.pem", "-out", "/tmp/ci.csr", "-subj", "/CN=newloc CI Distribution"], check=True, capture_output=True)
@@ -154,7 +163,9 @@ jobs:
           prof = prof_res["data"]["attributes"]
           prof_uuid = prof["uuid"]
           prof_path = os.path.expanduser(f"~/Library/MobileDevice/Provisioning Profiles/{prof_uuid}.mobileprovision")
-          open(prof_path, "wb").write(base64.b64decode(prof["profileContent"]))
+          os.makedirs(os.path.dirname(prof_path), exist_ok=True)
+          with open(prof_path, "wb") as f:
+              f.write(base64.b64decode(prof["profileContent"]))
           open("/tmp/ci_profile_uuid.txt", "w").write(prof_uuid)
           print("Created profile:", prof_uuid, "->", prof_path)
           PY
