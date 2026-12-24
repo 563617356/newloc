@@ -34,7 +34,16 @@ jobs:
           xcrun --sdk iphoneos --show-sdk-version
 
       - name: Install XcodeGen
-        run: brew install xcodegen
+        run: |
+          set -euo pipefail
+          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o /tmp/xcodegen.zip
+          mkdir -p /tmp/xcodegen "$HOME/.local/bin"
+          unzip -q /tmp/xcodegen.zip -d /tmp/xcodegen
+          BIN=$(find /tmp/xcodegen -type f -name xcodegen | head -1)
+          test -n "$BIN"
+          install -m 755 "$BIN" "$HOME/.local/bin/xcodegen"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          xcodegen --version
 
       - name: Restore MFi credentials
         env:
@@ -185,6 +194,7 @@ jobs:
             -destination 'generic/platform=iOS' \
             -archivePath /tmp/newloc_ci.xcarchive \
             CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM="${TEAM_ID}" \
             CODE_SIGN_IDENTITY="Apple Distribution" \
             PROVISIONING_PROFILE_SPECIFIER="newloc CI App Store" \
             OTHER_CODE_SIGN_FLAGS="--keychain $HOME/Library/Keychains/newloc-ci.keychain-db" \
